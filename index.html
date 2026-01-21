@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>For Mohcine</title>
+
+<style>
+  :root {
+    --pink1: #ff4d6d;
+    --pink2: #ff85a1;
+    --dark: #120014;
+    --card: rgba(255, 255, 255, 0.14);
+    --card2: rgba(255, 255, 255, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top, var(--pink1), var(--dark));
+    color: white;
+    overflow-x: hidden;
+  }
+
+  .hidden { display: none; }
+
+  .center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  input {
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    width: 240px;
+    text-align: center;
+    font-size: 16px;
+    outline: none;
+    background: rgba(255,255,255,0.12);
+    color: white;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    background: white;
+    color: var(--pink1);
+    font-size: 16px;
+    transition: 0.3s;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.35);
+  }
+
+  .container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 25px;
+    margin: 25px 0;
+    box-shadow: 0 0 20px rgba(255,255,255,0.12);
+    animation: fadeIn 0.6s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  pre {
+    background: var(--card2);
+    padding: 20px;
+    border-radius: 20px;
+    text-align: left;
+    overflow-x: auto;
+  }
+
+  .progress {
+    height: 8px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 15px;
+  }
+
+  .progress > div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--pink1), var(--pink2));
+    transition: width 0.5s ease;
+  }
+
+  .heart {
+    position: fixed;
+    bottom: 0;
+    font-size: 22px;
+    animation: float 7s linear infinite;
+  }
+
+  @keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-110vh); opacity: 0; }
+  }
+
+  /* 🎵 زر الموسيقى */
+  .music-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: rgba(255,255,255,0.12);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 999px;
+    padding: 10px 16px;
+    cursor: pointer;
+  }
+
+  .music-btn:hover {
+    background: rgba(255,255,255,0.2);
+  }
+
+  /* لعبة القلب */
+  .love-game {
+    margin-top: 20px;
+  }
+
+  .love-game button {
+    background: linear-gradient(90deg, var(--pink1), var(--pink2));
+    color: white;
+  }
+
+  .love-count {
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    input { width: 100%; }
+    .card { padding: 18px; }
+    button { width: 100%; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- زر الموسيقى -->
+<button class="music-btn" id="musicBtn">تشغيل الموسيقى 🎶</button>
+
+<!-- LOGIN -->
+<div id="login" class="center">
+  <h2>🔐 هذه التجربة لك وحدك</h2>
+  <input id="pass" type="password" placeholder="كلمة السر">
+  <button onclick="checkPass()">دخول</button>
+</div>
+
+<div id="site" class="hidden">
+  <div class="container">
+
+    <div class="progress"><div id="progressBar"></div></div>
+
+    <div id="level1" class="card">
+      <h1 id="typing"></h1>
+      <p>
+        Mohcine…<br>
+        هذه ليست صفحة عادية،<br>
+        هذه تجربة بُنيت بقلب صادق 💖
+      </p>
+      <button onclick="next(2)">التالي</button>
+    </div>
+
+    <div id="level2" class="card hidden">
+      <h2>⏳ منذ أن اخترتك</h2>
+      <p id="counter"></p>
+
+      <h2>🌍 أحبك بكل اللغات</h2>
+      <p id="loveLang">أحبك ❤️</p>
+      <button onclick="changeLove()">غيّر</button><br><br>
+
+      <button onclick="next(3)">التالي</button>
+    </div>
+
+    <div id="level3" class="card hidden">
+      <h2>🔐 رسالة مشفّرة</h2>
+      <p id="secret">SSBsb3ZlIHlvdSBtb3JlIHRoYW4gY29kZQ==</p>
+      <button onclick="decode()">فك التشفير</button>
+
+      <h2>💻 كود من القلب</h2>
+      <pre>
+while (mohcine.exists()):
+    fatima_heart.choose(mohcine)
+
+if life.is_hard:
+    hug(mohcine)
+      </pre>
+
+      <button onclick="next(4)">التالي</button>
+    </div>
+
+    <div id="level4" class="card hidden">
+      <h1>Mohcine ❤️</h1>
+      <p>
+        أنا اخترتك دون شروط،<br>
+        ودون تردد…<br><br>
+        هذه التجربة لك وحدك ✨
+      </p>
+
+      <!-- لعبة الحب -->
+      <div class="love-game">
+        <button onclick="addLove()">اضغط القلب لزيادة الحب 💓</button>
+        <div class="love-count" id="loveCount">الحب: 0</div>
+      </div>
+
+      <button onclick="final()">الرسالة الأخيرة</button>
+
+      <p style="margin-top:40px">
+        — فاطمة الزهراء 💻❤️
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- 🎵 موسيقى إيقاع سريع -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2024/01/14/audio_3c9d4d4a3f.mp3?filename=electronic-dance-11591.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function checkPass() {
+    if (pass.value === "mohcine") {
+      login.style.display = "none";
+      site.classList.remove("hidden");
+      typeText();
+      hearts();
+      updateProgress(1);
+    } else {
+      alert("كلمة السر غير صحيحة");
+    }
+  }
+
+  const text = "❤️ مرحباً Mohcine ❤️";
+  let i = 0;
+  function typeText() {
+    if (i < text.length) {
+      typing.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeText, 90);
+    }
+  }
+
+  function next(n){
+    document.getElementById("level"+(n-1)).classList.add("hidden");
+    document.getElementById("level"+n).classList.remove("hidden");
+    updateProgress(n);
+  }
+
+  function updateProgress(n){
+    const progress = document.getElementById("progressBar");
+    const percent = (n / 4) * 100;
+    progress.style.width = percent + "%";
+  }
+
+  const startDate = new Date("2024-01-01");
+  setInterval(()=>{
+    const d = Math.floor((new Date()-startDate)/(1000*60*60*24));
+    counter.innerText = d + " يوم حب 💖";
+  },1000);
+
+  const loves=["أحبك ❤️","Je t'aime 💕","I love you 💖","Te amo 💘"];
+  let l=0;
+  function changeLove(){
+    l=(l+1)%loves.length;
+    loveLang.innerText=loves[l];
+  }
+
+  function decode(){
+    secret.innerText = atob(secret.innerText);
+  }
+
+  function final(){
+    document.getElementById("level4").innerHTML = `
+      <h1>💖 رسالة أخيرة 💖</h1>
+      <p style="font-size:18px; line-height:1.6;">
+        Mohcine…<br>
+        إذا وصلت إلى هنا فهذا يعني أنك وصلت إلى قلبي أيضًا.<br><br>
+        أنا فاطمة الزهراء، وأنت جزء من أحلامي.<br>
+        أحبك أكثر مما تتخيل ✨
+      </p>
+      <p style="margin-top:40px;">— فاطمة الزهراء 💻❤️</p>
+    `;
+  }
+
+  function hearts(){
+    setInterval(()=>{
+      const h=document.createElement("div");
+      h.className="heart";
+      h.innerHTML="❤️";
+      h.style.left=Math.random()*100+"vw";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),7000);
+    },400);
+  }
+
+  // 🎵 التحكم في الموسيقى
+  const musicBtn = document.getElementById("musicBtn");
+  const bgMusic = document.getElementById("bgMusic");
+
+  musicBtn.addEventListener("click", () => {
+    if (bgMusic.paused) {
+      bgMusic.play();
+      musicBtn.innerText = "إيقاف الموسيقى ⏸️";
+    } else {
+      bgMusic.pause();
+      musicBtn.innerText = "تشغيل الموسيقى 🎶";
+    }
+  });
+
+  // لعبة الحب
+  let loveCount = 0;
+  function addLove(){
+    loveCount++;
+    document.getElementById("loveCount").innerText = "الحب: " + loveCount;
+  }
+</script>
+
+</body>
+</html>
